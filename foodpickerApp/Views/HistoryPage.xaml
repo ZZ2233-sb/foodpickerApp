@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="foodpickerApp.Views.HistoryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+	<ScrollView>
+		<Grid>
+			<VerticalStackLayout
+                MaximumWidthRequest="680"
+                HorizontalOptions="Center"
+                Padding="24"
+                Spacing="16">
+
+				<Label
+                    x:Name="TitleLabel"
+                    Text="History"
+                    Style="{StaticResource PageTitleStyle}" />
+
+				<Border
+                    x:Name="HistoryInfoCard"
+                    Style="{StaticResource GlassBorderStyle}">
+					<VerticalStackLayout Spacing="10">
+						<Label
+                            Text="Your previous food picks will appear below."
+                            Style="{StaticResource BodyLabelStyle}" />
+					</VerticalStackLayout>
+				</Border>
+
+				<CollectionView x:Name="HistoryCollectionView">
+					<CollectionView.ItemTemplate>
+						<DataTemplate>
+							<Border
+                                Style="{StaticResource GlassBorderStyle}">
+								<VerticalStackLayout Spacing="6">
+									<Label
+                                        Text="{Binding DishName}"
+                                        Style="{StaticResource HighlightLabelStyle}" />
+
+									<Label
+                                        Text="{Binding CuisineName, StringFormat='Cuisine: {0}'}"
+                                        Style="{StaticResource BodyLabelStyle}" />
+
+									<Label
+                                        Text="{Binding SelectedAt, StringFormat='Selected at: {0:yyyy-MM-dd HH:mm}'}"
+                                        Style="{StaticResource BodyLabelStyle}" />
+								</VerticalStackLayout>
+							</Border>
+						</DataTemplate>
+					</CollectionView.ItemTemplate>
+				</CollectionView>
+
+				<Button
+                    x:Name="BackButton"
+                    Text="Back to Home"
+                    Clicked="OnBackToHomeClicked" />
+
+			</VerticalStackLayout>
+		</Grid>
+	</ScrollView>
+</ContentPage>

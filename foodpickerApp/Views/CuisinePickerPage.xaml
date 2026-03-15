@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="foodpickerApp.Views.CuisinePickerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <Grid>
+            <VerticalStackLayout
+                MaximumWidthRequest="680"
+                HorizontalOptions="Center"
+                Padding="24"
+                Spacing="16">
+
+                <Label
+                    x:Name="TitleLabel"
+                    Text="Pick a Cuisine"
+                    Style="{StaticResource PageTitleStyle}" />
+
+                <Border
+                    x:Name="IntroCard"
+                    Style="{StaticResource GlassBorderStyle}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="Let the app randomly choose a cuisine for you."
+                            Style="{StaticResource BodyLabelStyle}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    x:Name="ResultCard"
+                    Style="{StaticResource GlassBorderStyle}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="Selected Cuisine"
+                            Style="{StaticResource SectionTitleStyle}" />
+
+                        <Label
+                            x:Name="CuisineResultLabel"
+                            Text="No cuisine selected yet"
+                            Style="{StaticResource HighlightLabelStyle}"
+                            HorizontalOptions="Center"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button
+                    x:Name="RandomButton"
+                    Text="Random Pick Cuisine"
+                    Clicked="OnRandomPickCuisineClicked" />
+
+                <Button
+                    x:Name="ContinueButton"
+                    Text="Continue"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Clicked="OnContinueClicked" />
+
+                <Button
+                    x:Name="BackButton"
+                    Text="Back to Home"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Clicked="OnBackToHomeClicked" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

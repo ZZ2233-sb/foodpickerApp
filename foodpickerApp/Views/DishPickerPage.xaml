@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="foodpickerApp.Views.DishPickerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <Grid>
+            <VerticalStackLayout
+                MaximumWidthRequest="680"
+                HorizontalOptions="Center"
+                Padding="24"
+                Spacing="16">
+
+                <Label
+                    x:Name="TitleLabel"
+                    Text="Pick a Dish"
+                    Style="{StaticResource PageTitleStyle}" />
+
+                <Border
+                    x:Name="CuisineCard"
+                    Style="{StaticResource GlassBorderStyle}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="Current Cuisine"
+                            Style="{StaticResource SectionTitleStyle}" />
+
+                        <Label
+                            x:Name="CuisineNameLabel"
+                            Text="Cuisine: "
+                            Style="{StaticResource HighlightLabelStyle}"
+                            HorizontalOptions="Center"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    x:Name="DishCard"
+                    Style="{StaticResource GlassBorderStyle}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="Selected Dish"
+                            Style="{StaticResource SectionTitleStyle}" />
+
+                        <Label
+                            x:Name="DishResultLabel"
+                            Text="No dish selected yet"
+                            Style="{StaticResource HighlightLabelStyle}"
+                            HorizontalOptions="Center"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button
+                    x:Name="RandomButton"
+                    Text="Random Pick Dish"
+                    Clicked="OnRandomPickDishClicked" />
+
+                <Button
+                    x:Name="ContinueButton"
+                    Text="Continue"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Clicked="OnContinueClicked" />
+
+                <Button
+                    x:Name="BackButton"
+                    Text="Back"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Clicked="OnBackClicked" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

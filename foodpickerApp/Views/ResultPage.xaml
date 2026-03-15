@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="foodpickerApp.Views.ResultPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <Grid>
+            <VerticalStackLayout
+                MaximumWidthRequest="680"
+                HorizontalOptions="Center"
+                Padding="24"
+                Spacing="16">
+
+                <Label
+                    x:Name="TitleLabel"
+                    Text="Final Result"
+                    Style="{StaticResource PageTitleStyle}" />
+
+                <Border
+                    x:Name="ResultCard"
+                    Style="{StaticResource GlassBorderStyle}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label
+                            Text="Selected Cuisine"
+                            Style="{StaticResource SectionTitleStyle}" />
+
+                        <Label
+                            x:Name="CuisineNameLabel"
+                            Text="Cuisine"
+                            Style="{StaticResource HighlightLabelStyle}" />
+
+                        <Label
+                            Text="Selected Dish"
+                            Style="{StaticResource SectionTitleStyle}" />
+
+                        <Label
+                            x:Name="DishNameLabel"
+                            Text="Dish"
+                            Style="{StaticResource HighlightLabelStyle}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    x:Name="MapCard"
+                    Style="{StaticResource GlassBorderStyle}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="Map Search"
+                            Style="{StaticResource SectionTitleStyle}" />
+
+                        <Label
+                            Text="Tap the button below to search this dish in your system map."
+                            Style="{StaticResource BodyLabelStyle}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button
+                    x:Name="MapsButton"
+                    Text="Open in Maps"
+                    Clicked="OnOpenInMapsClicked" />
+
+                <Button
+                    x:Name="SaveButton"
+                    Text="Save to History"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Clicked="OnSaveToHistoryClicked" />
+
+                <Button
+                    x:Name="AgainButton"
+                    Text="Pick Again"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Clicked="OnPickAgainClicked" />
+
+                <Button
+                    x:Name="HomeButton"
+                    Text="Back to Home"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Clicked="OnBackToHomeClicked" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>
