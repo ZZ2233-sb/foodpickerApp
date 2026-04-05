@@ -1,42 +1,26 @@
-﻿using System.Text.Json;
+﻿using foodpickerApp.Data;
 using foodpickerApp.Models;
 
 namespace foodpickerApp.Services;
 
 public class HistoryService : IHistoryService
 {
-    private readonly string _filePath;
+    private readonly AppDatabase _database;
 
-    public HistoryService()
+    public HistoryService(AppDatabase database)
     {
-        _filePath = Path.Combine(FileSystem.AppDataDirectory, "food_history.json");
+        _database = database;
     }
 
-    public async Task<List<FoodHistory>> GetHistoryAsync()
-    {
-        if (!File.Exists(_filePath))
-            return new List<FoodHistory>();
+    public Task<List<FoodHistory>> GetHistoryAsync()
+        => _database.GetHistoryAsync();
 
-        var json = await File.ReadAllTextAsync(_filePath);
+    public Task SaveHistoryAsync(FoodHistory item)
+        => _database.SaveHistoryAsync(item);
 
-        if (string.IsNullOrWhiteSpace(json))
-            return new List<FoodHistory>();
+    public Task DeleteHistoryAsync(int id)
+        => _database.DeleteHistoryAsync(id);
 
-        return JsonSerializer.Deserialize<List<FoodHistory>>(json) ?? new List<FoodHistory>();
-    }
-
-    public async Task SaveHistoryAsync(FoodHistory item)
-    {
-        var history = await GetHistoryAsync();
-
-        item.Id = history.Count == 0 ? 1 : history.Max(x => x.Id) + 1;
-        history.Add(item);
-
-        var json = JsonSerializer.Serialize(history, new JsonSerializerOptions
-        {
-            WriteIndented = true
-        });
-
-        await File.WriteAllTextAsync(_filePath, json);
-    }
+    public Task UpdateHistoryImageAsync(int id, string imagePath)
+        => _database.UpdateHistoryImageAsync(id, imagePath);
 }

@@ -1,7 +1,9 @@
 ﻿using foodpickerApp.Controllers;
+using foodpickerApp.Data;
 using foodpickerApp.Services;
 using foodpickerApp.Views;
 using Microsoft.Extensions.Logging;
+using Plugin.Maui.Audio;
 
 namespace foodpickerApp;
 
@@ -22,7 +24,7 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
-
+        builder.Services.AddSingleton(AudioManager.Current);
         // Services
         builder.Services.AddSingleton<ICuisineService, CuisineService>();
         builder.Services.AddSingleton<IDishService, DishService>();
@@ -30,6 +32,11 @@ public static class MauiProgram
         builder.Services.AddSingleton<IHistoryService, HistoryService>();
         builder.Services.AddSingleton<ISettingsService, SettingsService>();
         builder.Services.AddSingleton<IFeedbackService, FeedbackService>();
+        builder.Services.AddSingleton<ILocationService, LocationService>();
+        builder.Services.AddSingleton<IPhotoService, PhotoService>();
+        builder.Services.AddSingleton<ISoundService, SoundService>();
+        builder.Services.AddSingleton<AppDatabase>();
+
 
         // Controllers
         builder.Services.AddTransient<CuisineController>();
@@ -37,6 +44,7 @@ public static class MauiProgram
         builder.Services.AddTransient<ResultController>();
         builder.Services.AddTransient<HistoryController>();
         builder.Services.AddTransient<SettingsController>();
+        builder.Services.AddTransient<ManageFoodController>();
 
         // Views
         builder.Services.AddSingleton<HomePage>();
@@ -46,6 +54,7 @@ public static class MauiProgram
         builder.Services.AddTransient<HistoryPage>();
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddSingleton<AppShell>();
+        builder.Services.AddTransient<ManageFoodPage>();
 
         return builder.Build();
     }

@@ -12,7 +12,14 @@ public partial class HomePage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await UiAnimationHelper.AnimatePageEnterAsync(TitleLabel, IntroCard, StartButton, HistoryButton, SettingsButton);
+
+        await UiAnimationHelper.AnimatePageEnterAsync(
+            TitleLabel,
+            IntroCard,
+            StartButton,
+            ManageFoodButton,
+            HistoryButton,
+            SettingsButton);
     }
 
     private async void OnStartPickingClicked(object? sender, EventArgs e)
@@ -21,6 +28,14 @@ public partial class HomePage : ContentPage
             await UiAnimationHelper.AnimateButtonPressAsync(button);
 
         await Shell.Current.GoToAsync(nameof(CuisinePickerPage));
+    }
+
+    private async void OnManageFoodClicked(object? sender, EventArgs e)
+    {
+        if (sender is Button button)
+            await UiAnimationHelper.AnimateButtonPressAsync(button);
+
+        await Shell.Current.GoToAsync(nameof(ManageFoodPage));
     }
 
     private async void OnViewHistoryClicked(object? sender, EventArgs e)

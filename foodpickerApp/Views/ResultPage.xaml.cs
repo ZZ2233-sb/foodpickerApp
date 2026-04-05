@@ -3,6 +3,7 @@ using foodpickerApp.Controllers;
 using foodpickerApp.Helpers;
 using foodpickerApp.Models;
 using foodpickerApp.Services;
+using Microsoft.Maui.ApplicationModel;
 
 namespace foodpickerApp.Views;
 
@@ -13,6 +14,7 @@ public partial class ResultPage : ContentPage
     private readonly ResultController _resultController;
     private readonly ISettingsService _settingsService;
     private readonly IFeedbackService _feedbackService;
+    private readonly ISoundService _soundService;
 
     private Cuisine? _selectedCuisine;
     private Dish? _selectedDish;
@@ -54,12 +56,14 @@ public partial class ResultPage : ContentPage
     public ResultPage(
         ResultController resultController,
         ISettingsService settingsService,
-        IFeedbackService feedbackService)
+        IFeedbackService feedbackService,
+        ISoundService soundService)
     {
         InitializeComponent();
         _resultController = resultController;
         _settingsService = settingsService;
         _feedbackService = feedbackService;
+        _soundService = soundService;
     }
 
     protected override async void OnAppearing()
@@ -76,14 +80,15 @@ public partial class ResultPage : ContentPage
             HomeButton);
     }
 
-    private async Task TryVibrateAsync()
+    private async Task PlayFeedbackAsync()
     {
         var settings = await _settingsService.GetSettingsAsync();
 
         if (settings.EnableVibration)
-        {
             _feedbackService.VibrateShort();
-        }
+
+        if (settings.EnableSound)
+            await _soundService.PlaySuccessSoundAsync();
     }
 
     private async void OnOpenInMapsClicked(object? sender, EventArgs e)
@@ -97,8 +102,40 @@ public partial class ResultPage : ContentPage
             return;
         }
 
-        await TryVibrateAsync();
-        await _resultController.OpenDishSearchInMapsAsync(_selectedDish.Name);
+        await PlayFeedbackAsync();
+
+        string choice = await DisplayActionSheet(
+            "Map Search Option",
+            "Cancel",
+            null,
+            "Use Current Location",
+            "Search Without Location");
+
+        if (choice == "Cancel" || string.IsNullOrWhiteSpace(choice))
+            return;
+
+        if (choice == "Search Without Location")
+        {
+            await _resultController.OpenDishSearchInMapsAsync(_selectedDish.Name);
+            return;
+        }
+
+        bool openedWithLocation =
+            await _resultController.TryOpenDishSearchInMapsWithLocationAsync(_selectedDish.Name);
+
+        if (!openedWithLocation)
+        {
+            bool fallback = await DisplayAlert(
+                "Location Unavailable",
+                "The app couldn't get your current location. Do you want to search without location instead?",
+                "Yes",
+                "No");
+
+            if (fallback)
+            {
+                await _resultController.OpenDishSearchInMapsAsync(_selectedDish.Name);
+            }
+        }
     }
 
     private async void OnSaveToHistoryClicked(object? sender, EventArgs e)
@@ -112,8 +149,8 @@ public partial class ResultPage : ContentPage
             return;
         }
 
-        await TryVibrateAsync();
         await _resultController.SaveHistoryAsync(_selectedCuisine.Name, _selectedDish.Name);
+        await PlayFeedbackAsync();
 
         await DisplayAlert("Saved", "Your result has been saved to history.", "OK");
     }
@@ -123,7 +160,7 @@ public partial class ResultPage : ContentPage
         if (sender is Button button)
             await UiAnimationHelper.AnimateButtonPressAsync(button);
 
-        await TryVibrateAsync();
+        await PlayFeedbackAsync();
         await Shell.Current.GoToAsync(nameof(CuisinePickerPage));
     }
 
@@ -132,7 +169,7 @@ public partial class ResultPage : ContentPage
         if (sender is Button button)
             await UiAnimationHelper.AnimateButtonPressAsync(button);
 
-        await TryVibrateAsync();
+        await PlayFeedbackAsync();
         await Shell.Current.GoToAsync("//HomePage");
     }
 }

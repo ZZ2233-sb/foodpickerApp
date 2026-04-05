@@ -2,8 +2,7 @@
 <ContentPage
     x:Class="foodpickerApp.Views.HomePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Home">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
     <ScrollView>
         <Grid>
@@ -32,6 +31,12 @@
                     x:Name="StartButton"
                     Text="Start Picking"
                     Clicked="OnStartPickingClicked" />
+
+                <Button
+                    x:Name="ManageFoodButton"
+                    Text="Manage Food"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Clicked="OnManageFoodClicked" />
 
                 <Button
                     x:Name="HistoryButton"

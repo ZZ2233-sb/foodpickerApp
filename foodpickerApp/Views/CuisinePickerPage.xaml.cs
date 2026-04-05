@@ -2,18 +2,30 @@
 using foodpickerApp.Controllers;
 using foodpickerApp.Helpers;
 using foodpickerApp.Models;
+using foodpickerApp.Services;
 
 namespace foodpickerApp.Views;
 
 public partial class CuisinePickerPage : ContentPage
 {
     private readonly CuisineController _cuisineController;
+    private readonly ISettingsService _settingsService;
+    private readonly IFeedbackService _feedbackService;
+    private readonly ISoundService _soundService;
+
     private Cuisine? _selectedCuisine;
 
-    public CuisinePickerPage(CuisineController cuisineController)
+    public CuisinePickerPage(
+        CuisineController cuisineController,
+        ISettingsService settingsService,
+        IFeedbackService feedbackService,
+        ISoundService soundService)
     {
         InitializeComponent();
         _cuisineController = cuisineController;
+        _settingsService = settingsService;
+        _feedbackService = feedbackService;
+        _soundService = soundService;
     }
 
     protected override async void OnAppearing()
@@ -27,6 +39,17 @@ public partial class CuisinePickerPage : ContentPage
             RandomButton,
             ContinueButton,
             BackButton);
+    }
+
+    private async Task PlayFeedbackAsync()
+    {
+        var settings = await _settingsService.GetSettingsAsync();
+
+        if (settings.EnableVibration)
+            _feedbackService.VibrateShort();
+
+        if (settings.EnableSound)
+            await _soundService.PlaySuccessSoundAsync();
     }
 
     private async void OnRandomPickCuisineClicked(object? sender, EventArgs e)
@@ -43,6 +66,7 @@ public partial class CuisinePickerPage : ContentPage
         }
 
         CuisineResultLabel.Text = _selectedCuisine.Name;
+        await PlayFeedbackAsync();
     }
 
     private async void OnContinueClicked(object? sender, EventArgs e)

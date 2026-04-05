@@ -1,8 +1,8 @@
-﻿using foodpickerApp.Controllers;
+﻿using System.Text.Json;
+using foodpickerApp.Controllers;
 using foodpickerApp.Helpers;
 using foodpickerApp.Models;
-using System.Text.Json;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using foodpickerApp.Services;
 
 namespace foodpickerApp.Views;
 
@@ -10,6 +10,10 @@ namespace foodpickerApp.Views;
 public partial class DishPickerPage : ContentPage
 {
     private readonly DishController _dishController;
+    private readonly ISettingsService _settingsService;
+    private readonly IFeedbackService _feedbackService;
+    private readonly ISoundService _soundService;
+
     private Cuisine? _selectedCuisine;
     private Dish? _selectedDish;
 
@@ -30,10 +34,17 @@ public partial class DishPickerPage : ContentPage
         }
     }
 
-    public DishPickerPage(DishController dishController)
+    public DishPickerPage(
+        DishController dishController,
+        ISettingsService settingsService,
+        IFeedbackService feedbackService,
+        ISoundService soundService)
     {
         InitializeComponent();
         _dishController = dishController;
+        _settingsService = settingsService;
+        _feedbackService = feedbackService;
+        _soundService = soundService;
     }
 
     protected override async void OnAppearing()
@@ -47,6 +58,17 @@ public partial class DishPickerPage : ContentPage
             RandomButton,
             ContinueButton,
             BackButton);
+    }
+
+    private async Task PlayFeedbackAsync()
+    {
+        var settings = await _settingsService.GetSettingsAsync();
+
+        if (settings.EnableVibration)
+            _feedbackService.VibrateShort();
+
+        if (settings.EnableSound)
+            await _soundService.PlaySuccessSoundAsync();
     }
 
     private async void OnRandomPickDishClicked(object? sender, EventArgs e)
@@ -69,6 +91,7 @@ public partial class DishPickerPage : ContentPage
         }
 
         DishResultLabel.Text = _selectedDish.Name;
+        await PlayFeedbackAsync();
     }
 
     private async void OnContinueClicked(object? sender, EventArgs e)

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="foodpickerApp.Views.ManageFoodPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <Grid>
+            <VerticalStackLayout
+                MaximumWidthRequest="680"
+                HorizontalOptions="Center"
+                Padding="24"
+                Spacing="16">
+
+                <Label
+                    x:Name="TitleLabel"
+                    Text="Manage Food"
+                    Style="{StaticResource PageTitleStyle}" />
+
+                <Border
+                    x:Name="CuisineCard"
+                    Style="{StaticResource GlassBorderStyle}">
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label
+                            Text="Manage Cuisines"
+                            Style="{StaticResource SectionTitleStyle}" />
+
+                        <Entry
+                            x:Name="CuisineEntry"
+                            Placeholder="Enter a new cuisine" />
+
+                        <Button
+                            x:Name="AddCuisineButton"
+                            Text="Add Cuisine"
+                            Clicked="OnAddCuisineClicked" />
+
+                        <CollectionView
+                            x:Name="CuisineCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="OnCuisineSelectionChanged"
+                            HeightRequest="220">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border
+                                        Style="{StaticResource GlassBorderStyle}">
+                                        <Label
+                                            Text="{Binding Name}"
+                                            Style="{StaticResource HighlightLabelStyle}" />
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <Button
+                            x:Name="DeleteCuisineButton"
+                            Text="Delete Selected Cuisine"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Clicked="OnDeleteCuisineClicked" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    x:Name="DishCard"
+                    Style="{StaticResource GlassBorderStyle}">
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label
+                            x:Name="DishSectionLabel"
+                            Text="Manage Dishes"
+                            Style="{StaticResource SectionTitleStyle}" />
+
+                        <Entry
+                            x:Name="DishEntry"
+                            Placeholder="Enter a new dish for selected cuisine" />
+
+                        <Button
+                            x:Name="AddDishButton"
+                            Text="Add Dish"
+                            Clicked="OnAddDishClicked" />
+
+                        <CollectionView
+                            x:Name="DishCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="OnDishSelectionChanged"
+                            HeightRequest="220">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border
+                                        Style="{StaticResource GlassBorderStyle}">
+                                        <Label
+                                            Text="{Binding Name}"
+                                            Style="{StaticResource HighlightLabelStyle}" />
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <Button
+                            x:Name="DeleteDishButton"
+                            Text="Delete Selected Dish"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Clicked="OnDeleteDishClicked" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button
+                    x:Name="BackButton"
+                    Text="Back to Home"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Clicked="OnBackToHomeClicked" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

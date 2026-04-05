@@ -2,60 +2,99 @@
 <ContentPage
     x:Class="foodpickerApp.Views.HistoryPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:foodpickerApp.Models">
 
-	<ScrollView>
-		<Grid>
-			<VerticalStackLayout
+    <ScrollView>
+        <Grid>
+            <VerticalStackLayout
                 MaximumWidthRequest="680"
                 HorizontalOptions="Center"
                 Padding="24"
                 Spacing="16">
 
-				<Label
+                <Label
                     x:Name="TitleLabel"
                     Text="History"
                     Style="{StaticResource PageTitleStyle}" />
 
-				<Border
+                <Border
                     x:Name="HistoryInfoCard"
                     Style="{StaticResource GlassBorderStyle}">
-					<VerticalStackLayout Spacing="10">
-						<Label
-                            Text="Your previous food picks will appear below."
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="Manage your past food picks here."
                             Style="{StaticResource BodyLabelStyle}" />
-					</VerticalStackLayout>
-				</Border>
+                    </VerticalStackLayout>
+                </Border>
 
-				<CollectionView x:Name="HistoryCollectionView">
-					<CollectionView.ItemTemplate>
-						<DataTemplate>
-							<Border
-                                Style="{StaticResource GlassBorderStyle}">
-								<VerticalStackLayout Spacing="6">
-									<Label
+                <Label
+                    x:Name="EmptyStateLabel"
+                    Text="No history yet. Start picking food first."
+                    Style="{StaticResource BodyLabelStyle}"
+                    IsVisible="False"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center" />
+
+                <CollectionView x:Name="HistoryCollectionView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:HistoryItemViewModel">
+                            <Border Style="{StaticResource GlassBorderStyle}">
+                                <VerticalStackLayout Spacing="10">
+
+                                    <Label
                                         Text="{Binding DishName}"
                                         Style="{StaticResource HighlightLabelStyle}" />
 
-									<Label
+                                    <Label
                                         Text="{Binding CuisineName, StringFormat='Cuisine: {0}'}"
                                         Style="{StaticResource BodyLabelStyle}" />
 
-									<Label
+                                    <Label
                                         Text="{Binding SelectedAt, StringFormat='Selected at: {0:yyyy-MM-dd HH:mm}'}"
                                         Style="{StaticResource BodyLabelStyle}" />
-								</VerticalStackLayout>
-							</Border>
-						</DataTemplate>
-					</CollectionView.ItemTemplate>
-				</CollectionView>
 
-				<Button
+                                    <Label
+                                        Text="{Binding PhotoStatus}"
+                                        Style="{StaticResource BodyLabelStyle}" />
+
+                                    <Image
+                                        Source="{Binding ImagePath}"
+                                        Aspect="AspectFill"
+                                        HeightRequest="180"
+                                        IsVisible="{Binding HasImage}" />
+
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Button
+                                            Text="Add / Update Photo"
+                                            Clicked="OnAddPhotoClicked"
+                                            CommandParameter="{Binding Id}"
+                                            Style="{StaticResource SecondaryButtonStyle}" />
+
+                                        <Button
+                                            Text="Open in Maps"
+                                            Clicked="OnOpenInMapsClicked"
+                                            CommandParameter="{Binding DishName}" />
+                                    </HorizontalStackLayout>
+
+                                    <Button
+                                        Text="Delete"
+                                        Clicked="OnDeleteClicked"
+                                        CommandParameter="{Binding Id}"
+                                        Style="{StaticResource SecondaryButtonStyle}" />
+
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Button
                     x:Name="BackButton"
                     Text="Back to Home"
                     Clicked="OnBackToHomeClicked" />
 
-			</VerticalStackLayout>
-		</Grid>
-	</ScrollView>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
 </ContentPage>
